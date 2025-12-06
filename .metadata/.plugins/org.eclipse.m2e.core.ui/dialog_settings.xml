@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+	<section name="MavenProjectImportWizardPage">
+		<list key="rootDirectory">
+			<item value="D:\MongoDbData\OneAbleAggregateUserDuration"/>
+			<item value="D:\Importedproject\Spring\Spring-Boot\SpringBootRestValidation"/>
+			<item value="D:\Importedproject\Spring\RestCrudeDemo"/>
+			<item value="D:\Importedproject\Spring\Query-09-12-2022\SpringBootDataJpaSelectApplication"/>
+			<item value="D:\Importedproject\Spring\SpringBootProfiles-08-12-22\Hostel_Boot_Project"/>
+			<item value="D:\Importedproject\Spring\SpringBootProfiles-08-12-22\SBT"/>
+			<item value="D:\Importedproject\Spring\SpringBootProfiles-08-12-22\spring-boot-cache-example"/>
+			<item value="D:\Importedproject\Spring\SpringBootProfiles-08-12-22\spring-boot-profiles-example"/>
+			<item value="D:\Importedproject\Spring\RestDemo"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+</section>

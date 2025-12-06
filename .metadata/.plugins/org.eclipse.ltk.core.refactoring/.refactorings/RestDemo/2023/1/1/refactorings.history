@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;ApiResponse.java&apos; to &apos;UserRegistration/src/main/java/com.User.Registration.util&apos;&#x0D;&#x0A;- Original project: &apos;RestDemo&apos;&#x0D;&#x0A;- Destination element: &apos;UserRegistration/src/main/java/com.User.Registration.util&apos;&#x0D;&#x0A;- Original element: &apos;com.nexwave.util.ApiResponse.java&apos;" description="Copy compilation unit" destination="=UserRegistration/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.User.Registration.util" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.nexwave.util{ApiResponse.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1672763625015" units="1" version="1.0"/>
+</session>

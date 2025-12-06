@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flight Booking System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6ff;
+            padding: 20px;
+        }
+        h1 {
+            color: #003366;
+        }
+        form, .result {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input {
+            padding: 8px;
+            width: 250px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #0078d7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #005fa3;
+        }
+        .response {
+            margin-top: 10px;
+            background: #e9f7ef;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 5px solid #2ecc71;
+        }
+        table {
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        table, th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>✈️ Flight Booking System</h1>
+
+    <!-- Booking Form -->
+    <form id="bookingForm">
+        <h2>Book a Flight</h2>
+        <label>Flight ID:</label>
+        <input type="number" id="flightId" required>
+
+        <label>Passenger Name:</label>
+        <input type="text" id="name" required>
+
+        <label>Email:</label>
+        <input type="email" id="email" required>
+
+        <label>Phone:</label>
+        <input type="text" id="phone" required>
+
+        <button type="submit">Book Flight</button>
+
+        <div id="bookingResponse" class="response"></div>
+    </form>
+
+    <!-- Fetch Booking by Passenger ID -->
+    <form id="fetchForm">
+        <h2>Get Booking by Passenger ID</h2>
+        <label>Passenger ID:</label>
+        <input type="number" id="passengerId" required>
+        <button type="submit">Get Booking</button>
+        <div id="fetchResponse"></div>
+    </form>
+
+	<!-- Search Flight -->
+	<form id ="searchFlight">
+		<label>Source</label>
+		<input type = "text" id = "source" required>
+		<label>Destination</label>
+		<input type = "text" id ="destination" required>
+		<button type = "submit" >Search</button>
+		<div id = "fetchSearchResponse"></div>
+	</form>
+    <script>
+        // POST - Book Flight
+        document.getElementById("bookingForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const flightId = document.getElementById("flightId").value;
+            const passenger = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                phone: document.getElementById("phone").value
+            };
+
+            const responseDiv = document.getElementById("bookingResponse");
+            responseDiv.innerHTML = "Processing...";
+
+            try {
+                const response = await fetch(`/bookflight/${flightId}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(passenger)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    responseDiv.innerHTML = `<strong>Booking successful!</strong><br>ID: ${data.id}, Flight: ${data.flightId}`;
+                } else {
+                    responseDiv.innerHTML = `<span style="color:red;">Error: ${data.message || JSON.stringify(data)}</span>`;
+                }
+            } catch (err) {
+                responseDiv.innerHTML = `<span style="color:red;">Error: ${err.message}</span>`;
+            }
+        });
+
+        // GET - Fetch Booking by Passenger ID
+        document.getElementById("fetchForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const id = document.getElementById("passengerId").value;
+            const fetchResponse = document.getElementById("fetchResponse");
+            fetchResponse.innerHTML = "Fetching...";
+
+            try {
+                const response = await fetch(`/bookflight/getBookingByPassengerId/${id}`);
+                const data = await response.json();
+
+                if (response.ok && data.length > 0) {
+                    let html = `<table>
+                        <tr><th>Booking ID</th><th>Flight ID</th><th>Passenger ID</th><th>Status</th></tr>`;
+                    data.forEach(b => {
+                        html += `<tr><td>${b.id}</td><td>${b.flightId}</td><td>${b.passenger.id}</td><td>${b.status || 'Confirmed'}</td></tr>`;
+                    });
+                    html += "</table>";
+                    fetchResponse.innerHTML = html;
+                } else {
+                    fetchResponse.innerHTML = `<span style="color:red;">No bookings found for passenger ID ${id}</span>`;
+                }
+            } catch (err) {
+                fetchResponse.innerHTML = `<span style="color:red;">Error: ${err.message}</span>`;
+            }
+        });
+        
+        //Search Flights
+        documents.getElementById("searchFlight").addEventListener("submit",async function(event){
+			event.preventDefault;
+			const search = document.getElementById("search").value;
+			const destination = document.getElementById("destination").value;
+			 
+			const searchResponse = document.getElementById("fetchSearchResponse");
+			searchResponse.innerHTML = "Searching...";
+			
+			try{
+			const response = await fetch("flight/search?source =${source}& destination = ${destination}");
+			const data = await reponse.json();
+			
+			if(response.ok && data.length > 0){
+				let html = `<table>
+				<tr><th>Id</th><th>FlightNumber</th><th>AirLine</th><th>Source</th><th>Desination</th><th>Departure Time</th><th>Arrival Time</th><th>Price</th><th>Available Seat</th></tr>`;
+				
+				data.forEach(b =>{
+					`<tr><td>${b.id}</td><td>${b.flightNumber}</td><td>${b.airLine}</td><td>${b.source}</td><td>${b.destination}</td><td>${b.departureTime}</td><td>${b.arrivalTime}</td><td>${b.price}</td><td>${b.availableSeats}</td></tr>`;
+				})
+				html+= "</table>";
+				searchResponse.innerHTML = html;
+			}
+			
+			}catch(err){
+				fetchResponse.innerHTML = `<span style="color:red;">Error: ${err.message}</span>`;
+			}
+		});    
+    </script>
+
+</body>
+</html>
